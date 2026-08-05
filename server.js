@@ -1,12 +1,11 @@
 import express from "express";
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
+import authRouter from './routes/auth.js';
 
 dotenv.config();
 
 const app = express();
-const port = process.env.PORT || 3000;
-
 app.use(express.json());
 
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -17,7 +16,11 @@ if (!supabaseUrl || !supabaseKey) {
     process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+export const supabase = createClient(supabaseUrl, supabaseKey);
+
+app.use("/auth", authRouter);
+
+const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
