@@ -2,6 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import authRouter from './routes/auth.js';
+import publicRoutes from './routes/public/info/route.js';
+import protectedRoutes from './routes/protected/profile/route.js';
 
 dotenv.config();
 
@@ -19,7 +21,8 @@ if (!supabaseUrl || !supabaseKey) {
 export const supabase = createClient(supabaseUrl, supabaseKey);
 
 app.use("/auth", authRouter);
-
+app.use("/public", publicRoutes);
+app.use("/protected", protectedRoutes);
 const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
