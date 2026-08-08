@@ -1,18 +1,13 @@
 import { Router } from 'express';
+import { requireAuth } from '../../../middleware/auth.js';
 
 const router = Router();
 
 // GET /protected/profile
-router.get('/profile', (req, res) => {
-    const authHeader = req.headers.authorization;
+router.get('/profile', requireAuth, (req, res) => {
+    const { id, email, created_at } = req.user;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'Access token required.' });
-    }
-
-    const token = authHeader.split(' ')[1];
-
-    res.status(200).json({ message: '"Token was present (not yet verified)' });
+    res.status(200).json({ id, email, created_at });
 });
 
 export default router;
